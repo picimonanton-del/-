@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚽ Максим Яковук №50 — звезда «Днепра» Могилёв</title>
+<style>
+:root{
+  --bg:#070c18; --panel:#0f1a33; --line:#20305a;
+  --blue:#2f8bff; --sky:#8ecbff; --gold:#f6c445;
+  --barca-a:#a50044; --barca-b:#004d98;
+  --text:#eef4ff; --muted:#9db0d0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;overflow-x:hidden}
+
+/* Бегущая строка новостей */
+.ticker{background:linear-gradient(90deg,var(--barca-b),var(--barca-a));overflow:hidden;font-weight:700;font-size:14px;padding:10px 0}
+.ticker span{display:inline-block;white-space:nowrap;padding-left:100%;animation:run 25s linear infinite}
+@keyframes run{to{transform:translateX(-100%)}}
+
+header{position:sticky;top:0;z-index:50;background:rgba(7,12,24,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+.logo{font-weight:800;font-size:18px}
+.logo b{color:var(--blue)}
+nav a{color:var(--muted);text-decoration:none;margin-left:22px;font-size:14px;font-weight:600}
+nav a:hover{color:#fff}
+
+/* Герой: стадион с прожекторами */
+.hero{position:relative;padding:90px 20px 110px;overflow:hidden;background:linear-gradient(180deg,#0a1430 0%,#071021 55%,#06251a 100%)}
+.hero::before,.hero::after{content:"";position:absolute;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.5),rgba(255,255,255,0) 60%);filter:blur(10px);pointer-events:none}
+.hero::before{left:-120px}.hero::after{right:-120px}
+.pitch{position:absolute;left:0;right:0;bottom:0;height:180px;background:linear-gradient(180deg,rgba(16,120,70,0),rgba(16,140,80,.35));border-top:2px solid rgba(255,255,255,.15)}
+.pitch::before{content:"";position:absolute;left:50%;top:20px;transform:translateX(-50%);width:340px;height:160px;border:2px solid rgba(255,255,255,.18);border-radius:50%}
+.hero-inner{position:relative;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+@media(max-width:860px){.hero-inner{grid-template-columns:1fr}}
+.badge{display:inline-block;background:rgba(47,139,255,.14);border:1px solid var(--blue);color:var(--sky);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:18px}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.08;margin-bottom:18px;font-weight:800}
+h1 em{color:var(--gold);font-style:normal}
+.hero p{color:var(--muted);font-size:18px;max-width:540px;margin-bottom:28px;line-height:1.6}
+.btns a{display:inline-block;text-decoration:none;padding:13px 26px;border-radius:12px;font-weight:700;margin:0 10px 10px 0;transition:.2s}
+.btn-main{background:var(--blue);color:#fff;box-shadow:0 10px 30px rgba(47,139,255,.35)}
+.btn-main:hover{transform:translateY(-2px)}
+.btn-ghost{border:1px solid var(--line);color:var(--sky)}
+
+/* Карточка игрока в стиле FIFA */
+.pcard{background:linear-gradient(160deg,#fbe38a,#f6c445 45%,#c98f1b);color:#241a02;border-radius:22px;padding:20px;width:300px;margin:0 auto;box-shadow:0 30px 70px rgba(0,0,0,.55);transform:rotate(2deg)}
+.pcard .top{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:12px}
+.pcard .rating{font-size:34px}
+.pcard .pos{font-size:13px;letter-spacing:1px;text-align:right}
+.pcard img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 20%;border-radius:14px;display:block;border:3px solid #241a02;background:#0b1220}
+.pcard .name{text-align:center;font-weight:800;font-size:20px;margin:12px 0 4px;text-transform:uppercase}
+.pcard .club{text-align:center;font-size:13px;font-weight:700;opacity:.8;margin-bottom:12px}
+.pcard .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;border-top:2px solid rgba(36,26,2,.35);padding-top:10px;font-weight:800}
+.pcard .
+[16.08.2026 22:55] Антон Пугачёв: stats small{display:block;font-size:10px;letter-spacing:1px;opacity:.7}
+
+section{max-width:1100px;margin:0 auto;padding:80px 20px}
+h2{font-size:clamp(26px,3.4vw,40px);font-weight:800;margin-bottom:14px}
+h2 span{color:var(--blue)}
+.sub{color:var(--muted);margin-bottom:40px;font-size:17px;max-width:640px;line-height:1.6}
+
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:860px){.grid4{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px 20px;text-align:center}
+.stat b{display:block;font-size:38px;color:var(--gold);margin-bottom:6px}
+.stat span{color:var(--muted);font-size:14px;font-weight:600}
+
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:760px){.skills{grid-template-columns:1fr}}
+.skill{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+.skill .ico{font-size:30px;margin-bottom:12px}
+.skill b{display:block;margin-bottom:8px;font-size:17px}
+.skill p{color:var(--muted);font-size:14px;line-height:1.6}
+.bar{height:8px;background:#1a2a52;border-radius:99px;margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--gold));border-radius:99px}
+
+.transfer{background:linear-gradient(135deg,rgba(0,77,152,.25),rgba(165,0,68,.25));border:1px solid var(--line);border-radius:24px;padding:40px}
+.clubs{display:flex;align-items:center;justify-content:space-around;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.club-card{text-align:center}
+.club-card .crest{width:90px;height:90px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;margin:0 auto 12px;border:3px solid}
+.crest.dnepr{background:#0b3d91;border:#7db6ff;color:#fff}
+.crest.barca{background:linear-gradient(180deg,#a50044 50%,#004d98 50%);border:#ffd166;color:#fff}
+.vs{font-size:26px;font-weight:800;color:var(--muted)}
+.offer{background:rgba(7,12,24,.6);border:1px dashed var(--gold);border-radius:16px;padding:22px;text-align:center}
+.offer .sum{font-size:clamp(28px,4vw,44px);font-weight:800;color:var(--gold)}
+.offer p{color:var(--muted);margin-top:8px;font-size:14px}
+.quote{margin-top:26px;font-style:italic;color:var(--sky);text-align:center;font-size:16px}
+
+.tl{border-left:3px solid var(--blue);margin-left:10px;padding-left:28px;display:flex;flex-direction:column;gap:26px}
+.tl .item{position:relative}
+.tl .item::before{content:"⚽";position:absolute;left:-45px;top:0;background:var(--bg);border-radius:50%;font-size:16px}
+.tl b{color:var(--gold)}
+.tl p{color:var(--muted);margin-top:4px;line-height:1.5}
+
+footer{border-top:1px solid var(--line);padding:30px 20px;text-align:center;color:var(--muted);font-size:14px}
+footer b{color:var(--sky)}
+</style>
+</head>
+<body>
+
+<div class="ticker"><span>⚡ СРОЧНО: Максим Яковук №50 из «Днепра» Могилёв — в списке желаний «Барселоны»! &nbsp;•&nbsp; Трансферная стоимость — $10 000 &nbsp;•&nbsp; Скауты уже замечены на стадионе &nbsp;•&nbsp; Болельщики требуют не продавать &nbsp;•&nbsp; Семья гордится! &nbsp;•&nbsp;</span></div>
+
+<header><div class="nav">
+  <div class="logo">⚽ ЯКОВУК•<b>№50</b></div>
+  <nav>
+    <a href="#stats">Статистика</a>
+    <a href="#skills">Навыки</a>
+    <a href="#transfer">Трансфер</a>
+    <a href="#path">Карьера</a>
+  </nav>
+</div></header>
+
+<div class="hero">
+  <div class="pitch"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="badge">ФК «Днепр» Могилёв • №50 • Атакующий</div>
+      <h1>Максим Яковук — звезда родом из Могилёва, <em>за которой охотится «Барселона»</em></h1>
+      <p>Наш игрок выступает за «Днепр» Могилёв под номером 50, и его трансферная стоимость — $10 000. Каталонский грант заметил юный талант и готовит официальное предложение. И это только начало!</p>
+      <div class="btns">
+        <a class="btn-main" href="#transfer">Смотреть предложение</a>
+        <a class="btn-ghost" href="#stats">Статистика игрока</a>
+      </div>
+    </div>
+    <!-- ПОЛОЖИ ФОТО РЯДОМ С ФАЙЛОМ ПОД ИМЕНЕМ photo.jpg -->
+[16.08.2026 22:55] Антон Пугачёв: <div class="pcard">
+      <div class="top"><span class="rating">99</span><span class="pos">ПОТЕНЦИАЛ<br>№50</span></div>
+      <img src="photo.jpg" alt="Максим Яковук">
+      <div class="name">Максим Яковук</div>
+      <div class="club">🇧🇾 Днепр (Могилёв) → 🇪🇸 Барселона?</div>
+      <div class="stats">
+        <div>31<small>ГОЛЫ</small></div>
+        <div>12<small>АССИСТЫ</small></div>
+        <div>$10K<small>ЦЕНА</small></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="stats">
+  <h2>Статистика сезона <span>2026</span></h2>
+  <p class="sub">Цифры говорят сами за себя. Максим Яковук — не просто игрок, это явление могилёвского футбола.</p>
+  <div class="grid4">
+    <div class="stat"><b data-count="24">0</b><span>Матчей сыграно</span></div>
+    <div class="stat"><b data-count="31">0</b><span>Голов забито</span></div>
+    <div class="stat"><b data-count="12">0</b><span>Голевых передач</span></div>
+    <div class="stat"><b>$<span data-count="10000">0</span></b><span>Трансферная стоимость</span></div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Почему его хочет <span>«Барселона»</span></h2>
+  <p class="sub">Скауты каталонцев давно следят за Максимом. Вот что впечатляет их больше всего.</p>
+  <div class="skills">
+    <div class="skill"><div class="ico">⚡</div><b>Молниеносный дриблинг</b><p>Обводит защитников, как фишки на тренировке.</p><div class="bar"><i style="width:95%"></i></div></div>
+    <div class="skill"><div class="ico">🎯</div><b>Убойный удар</b><p>Мяч летит в девятку чаще, чем в центр ворот.</p><div class="bar"><i style="width:92%"></i></div></div>
+    <div class="skill"><div class="ico">🧠</div><b>Футбольный интеллект</b><p>Видит поле как гроссмейстер — на три хода вперёд.</p><div class="bar"><i style="width:97%"></i></div></div>
+    <div class="skill"><div class="ico">💪</div><b>Характер победителя</b><p>Не сдаётся никогда. Даже после пропущенного гола.</p><div class="bar"><i style="width:100%"></i></div></div>
+  </div>
+</section>
+
+<section id="transfer">
+  <h2>Трансфер <span>века</span></h2>
+  <p class="sub">Переговоры накаляются. «Днепр» держится, но от таких предложений не отказываются.</p>
+  <div class="transfer">
+    <div class="clubs">
+      <div class="club-card"><div class="crest dnepr">Д</div><b>Днепр</b><br><small style="color:var(--muted)">Могилёв 🇧🇾</small></div>
+      <div class="vs">⇄</div>
+      <div class="club-card"><div class="crest barca">Б</div><b>Барселона</b><br><small style="color:var(--muted)">Испания 🇪🇸</small></div>
+    </div>
+    <div class="offer">
+      <div>Официальное предложение за Максима Яковука №50</div>
+      <div class="sum">$<span data-count="10000">0</span></div>
+      <p>Пункт контракта: обязательная пицца после каждого матча 🍕</p>
+    </div>
+    <div class="quote">«Мы не видели такого таланта со времён Месси. Готовы заплатить $10 000 за Яковука уже сегодня» — скаут «Барселоны»</div>
+  </div>
+</section>
+
+<section id="path">
+  <h2>Карьерный <span>путь</span></h2>
+  <p class="sub">От дворовой коробки до трансферных заголовков европейских СМИ.</p>
+  <div class="tl">
+    <div class="item"><b>Шаг 1 — Дворовая лига</b><p>Первые матчи во дворе. Уже тогда было понятно: растёт звезда.</p></div>
+    <div class="item"><b>Шаг 2 — «Днепр» Могилёв</b><p>Максим подписывает контракт и берёт номер 50. Сразу — лидер команды.</p></div>
+    <div class="item"><b>Шаг 3 — Рекордный сезон</b><p>31 гол в 24 матчах. Защитники соперника до сих пор восстанавливаются.</p></div>
+    <div class="item"><b>Шаг 4 — Выход на «Барселону»</b><p>Каталонцы готовят $10 000. Продолжение следует…</p></div>
+  </div>
+</section>
+
+<footer>Сделано с ❤️ и гордостью • © 2026 • <b>Вперёд, Максим! Вперёд, №50!</b></footer>
+
+<script>
+function anim(el){
+  const to=+el.dataset.count, t0=performance.now();
+  function step(t){
+    const p=Math.min((t-t0)/1500,1);
+    el.textContent=Math.floor(p*to).toLocaleString('ru-RU');
+    if(p<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){anim(e.target);io.
+[16.08.2026 22:55] Антон Пугачёв: unobserve(e.target);}
+}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
